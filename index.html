@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBERX | Cyborg Landing Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <nav>
+    <div class="logo">CYBER<span>X</span></div>
+    <a href="#scanner">AI Scanner</a>
+    <a href="#upgrades">Upgrades</a>
+    <a href="#power">Power</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="eyebrow">Cyborg Human Evolution Lab</p>
+      <h1>THE FUTURE IS NO LONGER HUMAN.</h1>
+      <p>Enter the CyberX simulation and discover your cyborg compatibility, upgrade profile and future power level.</p>
+      <button onclick="document.getElementById('scanner').scrollIntoView({behavior:'smooth'})">Enter Future</button>
+    </div>
+    <div class="robot-card">
+      <div class="robot-face">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="mouth"></div>
+      </div>
+      <div class="pulse-ring"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="scanner">
+    <h2>AI DNA Scanner</h2>
+    <p class="muted">Enter your name and run the futuristic compatibility scan.</p>
+    <div class="scanner-box">
+      <input id="nameInput" placeholder="Enter your name" />
+      <button onclick="scanDNA()">Scan DNA</button>
+      <div class="scan-line" id="scanLine"></div>
+      <div id="result" class="result">Waiting for scan...</div>
+    </div>
+  </section>
+
+  <section class="panel" id="upgrades">
+    <h2>Choose Your Cyborg Upgrade</h2>
+    <div class="cards">
+      <div class="card" onclick="selectUpgrade(this,'AI Brain')">🧠<h3>AI Brain</h3><p>Fast decisions and memory boost.</p></div>
+      <div class="card" onclick="selectUpgrade(this,'Vision X')">👁️<h3>Vision X</h3><p>Night vision and object detection.</p></div>
+      <div class="card" onclick="selectUpgrade(this,'Cyber Arm')">🦾<h3>Cyber Arm</h3><p>High strength robotic upgrade.</p></div>
+      <div class="card" onclick="selectUpgrade(this,'Speed Legs')">🦿<h3>Speed Legs</h3><p>Agility and movement power.</p></div>
+    </div>
+    <div id="upgradeResult" class="selected-text">No upgrade selected.</div>
+  </section>
+
+  <section class="panel" id="power">
+    <h2>Cyber Power Meter</h2>
+    <p class="muted">Adjust human-to-cyborg transformation power.</p>
+    <input type="range" min="0" max="100" value="45" id="powerRange" oninput="updatePower()" />
+    <div class="meter"><div id="meterFill"></div></div>
+    <h3 id="powerText">45% Hybrid Mode</h3>
+  </section>
+
+  <section class="stats panel">
+    <h2>Future System Stats</h2>
+    <div class="stat-grid">
+      <div><b class="counter" data-target="99">0</b><span>% AI Accuracy</span></div>
+      <div><b class="counter" data-target="500">0</b><span>Neural Nodes</span></div>
+      <div><b class="counter" data-target="2075">0</b><span>Future Year</span></div>
+    </div>
+  </section>
+
+  <section class="final panel">
+    <h2>Ready for 2075?</h2>
+    <button onclick="becomeCyborg()">Become Cyborg</button>
+  </section>
+
+  <div id="popup" class="popup">
+    <div>
+      <h2>WELCOME TO 2075</h2>
+      <p>Identity Updated. You are now CyberX Alpha.</p>
+      <button onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
